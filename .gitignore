@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+/docs/
+
+outputs/
+finetuned_model_*/
+raw_model/
+wandb/
+logs/*.log

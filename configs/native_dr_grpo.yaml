@@ -1,0 +1,27 @@
+backend: native
+algorithm: dr_grpo
+model_name: Qwen/Qwen2.5-1.5B-Instruct
+output_dir: outputs/native_dr_grpo
+log_dir: logs
+eval_size: 50
+seed: 42
+
+training:
+  num_iterations: 1
+  num_steps: 200
+  # Per-device prompt count. The global batch is batch_size * world_size.
+  batch_size: 2
+  num_generations: 8
+  # Dr.GRPO uses this global generation budget as the fixed loss denominator.
+  max_completion_length: 400
+  # The Dr.GRPO paper assumes beta=0 and does not instantiate a reference model.
+  beta: 0.0
+  learning_rate: 5.0e-6
+  epsilon: 0.1
+
+trl:
+  use_vllm: false
+  vllm_mode: colocate
+  vllm_gpu_memory_utilization: 0.3
+  report_to: none
+  resume_from_checkpoint: false

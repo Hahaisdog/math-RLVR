@@ -1,0 +1,2 @@
+# Optional accelerated rollout backend managed by TRL.
+trl[vllm]>=1.9.0,<2.0.0
